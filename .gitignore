@@ -1,0 +1,6 @@
+# local / temp
+database/.demo_hash
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

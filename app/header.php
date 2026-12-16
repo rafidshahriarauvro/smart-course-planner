@@ -1,0 +1,33 @@
+<?php
+// Shared top of every page. Set $page_title before including.
+$u = current_user();
+$flash = get_flash();
+?><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($page_title ?? 'Smart Course Planner') ?></title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="<?= $u && $u['role'] === 'admin' ? 'admin_courses.php' : 'dashboard.php' ?>">Smart Course Planner</a>
+  <?php if ($u): ?>
+  <nav>
+    <?php if ($u['role'] === 'admin'): ?>
+      <a href="admin_courses.php">Courses</a>
+      <a href="admin_sections.php">Sections</a>
+    <?php else: ?>
+      <a href="dashboard.php">My Routine</a>
+      <a href="courses.php">Find Courses</a>
+    <?php endif; ?>
+    <span class="who"><?= e($u['name']) ?> (<?= e($u['role']) ?>)</span>
+    <a href="logout.php">Logout</a>
+  </nav>
+  <?php endif; ?>
+</header>
+<main>
+<?php if ($flash): ?>
+  <div class="flash <?= e($flash['type']) ?>"><?= e($flash['msg']) ?></div>
+<?php endif; ?>
