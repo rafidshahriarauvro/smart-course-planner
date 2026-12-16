@@ -1,29 +1,25 @@
-# Demo folder (for 17 Dec 2026)
+# Demo folder - optional feature pages (17 Dec 2026)
 
-A very small version of the project. Only two features, one per member.
+Class showcase checklist from the teacher:
+1. Create and populate data tables as per schema -> see `demo/HANDOUT.md` section 1
+2. DB connection with frontend -> handout section 2
+3. Feature 0: Login showcase -> main app (`app/index.php`), handout section 3
+4. Optional: Feature I showcase for each team member:
+   - `search.php` - **Araby**: search and filter courses
+   - `enroll.php` - **Auvro**: prerequisite check before adding a section
 
-- `index.php` - demo landing page.
-- `search.php` - **Araby**: search and filter courses.
-- `enroll.php` - **Auvro**: prerequisite check before adding a section.
-
-Both pages use the same database as the full app (`smart_course_planner`).
-They do not need login, so the demo is short and safe.
+Both pages use the same database as the main app (`smart_course_planner`) and the same code style.
+No login is needed on these two pages, so the optional demo is short.
 
 ## Run
 
-Easiest: double-click **`run.bat`** in the project folder. It starts XAMPP services, resets the
-database, copies `app/` and `demo/` to `htdocs`, and opens the browser.
+Double-click **`run.bat`** in the project folder. It starts XAMPP, resets the database, copies
+`app/` and `demo/` to `htdocs`, and opens the browser.
 
-Manual options:
-- **XAMPP:** copy this folder to `C:\xampp\htdocs\demo`, start Apache + MySQL,
-  open `http://localhost/demo/index.php`.
-- **PHP built-in server:** from the project folder run
-  `C:\xampp\php\php.exe -S 127.0.0.1:8000 -t demo`, then open `http://127.0.0.1:8000/index.php`.
+Manual: copy this folder to `C:\xampp\htdocs\demo`, then open:
+- `http://localhost/demo/search.php`
+- `http://localhost/demo/enroll.php`
 
-## Read this before the demo
+Or run `C:\xampp\php\php.exe -S 127.0.0.1:8000 -t demo` from the project folder.
 
-**`HANDOUT.md`** - full handbook: what to say, click order, expected results, deep explanation of
-each feature, a large viva question bank with answers, full-app tour, and recovery steps if
-something breaks.
-
-Full setup guide: **`docs/SETUP.md`** (project root).
+Read **`HANDOUT.md`** before the demo. Full setup guide: `docs/SETUP.md`.

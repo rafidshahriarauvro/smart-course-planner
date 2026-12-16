@@ -15,12 +15,12 @@ Needed: XAMPP installed at `C:\xampp` (Apache + MySQL/MariaDB + PHP 8 + phpMyAdm
    2. Start **Apache** if it is not running.
    3. Reset the database: run `database/schema.sql` then `database/seed.sql`.
    4. Copy `app/` to `C:\xampp\htdocs\smart_course_planner` and `demo/` to `C:\xampp\htdocs\demo`.
-   5. Open two browser tabs: the full app and the demo.
+   5. Open two browser tabs: the main app (login) and the demo search page.
 4. Press Enter in the PowerShell window to close it. The site stays running in XAMPP.
 
 Links it opens:
 - Full app: `http://localhost/smart_course_planner/index.php`
-- Demo: `http://localhost/demo/index.php`
+- Optional feature demo: `http://localhost/demo/search.php` and `http://localhost/demo/enroll.php`
 
 Accounts (password for all: `password123`):
 - `admin@bracu.ac.bd` - admin
@@ -86,7 +86,7 @@ C:\xampp\mysql\bin\mysql.exe -u root smart_course_planner -e "SELECT COUNT(*) FR
 
 Then open:
 - `http://localhost/smart_course_planner/index.php`
-- `http://localhost/demo/index.php`
+- `http://localhost/demo/search.php` and `http://localhost/demo/enroll.php`
 
 ### Step 3 (alternative): no copying, PHP built-in server
 
@@ -132,9 +132,10 @@ These are the default XAMPP settings. Change them if your MySQL password is diff
 | Drop | My Routine -> Drop on CSE370 | Row removed, seats_taken goes down by 1 |
 | Admin CRUD | Login as admin -> Add Course `CSE999` -> Sections -> add section | New course and section show in list |
 
-Demo tests:
-- Demo search: `CSE370` shows course with prerequisite `(CSE221)`.
-- Demo enroll: Araby -> red BLOCKED; Rafid -> green ALLOWED; Rafid again -> BLOCKED already registered.
+Demo tests (optional feature pages):
+- `demo/search.php`: search `CSE370` -> course row with prerequisite `(CSE221)`.
+- `demo/search.php`: choose `Saturday` -> only courses with a Saturday section.
+- `demo/enroll.php`: Araby -> red BLOCKED (no CSE221); Rafid -> green ALLOWED; Rafid again -> BLOCKED (already registered).
 
 ---
 

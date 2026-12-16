@@ -9,7 +9,7 @@ database project that we can explain completely in viva.
 
 **Repo:** https://github.com/rafidshahriarauvro/smart-course-planner (private)
 
-**Last updated:** 17 Dec 2026 (after demo build)
+**Last updated:** 17 Dec 2026 (demo matches teacher's showcase checklist, simple UI)
 
 ---
 
@@ -27,10 +27,10 @@ database project that we can explain completely in viva.
 | Drop section: transaction + row lock | Done |
 | Admin course CRUD (list, add, edit, delete) | Done |
 | Admin section management (list, add with 1-2 meetings, delete) | Done |
-| Demo folder for class demo (one feature per member) | Done: `demo/` + `demo/HANDOUT.md` |
+| Demo folder for class demo (one optional feature per member) | Done: `demo/` + `demo/HANDOUT.md` |
 | Viva prep notes | Living file: `docs/viva_prep.md` |
 | Viva demo SQL | `database/demo_queries.sql` |
-| Polished UI (app + demo) | Done: shared design, cards, badges, responsive layout |
+| Simple clean UI (app + demo) | Done: plain CSS, navy header, tables, cards |
 | One-click run script (XAMPP) | Done: `run.bat` (calls `run.ps1`) |
 | Setup guide | Done: `docs/SETUP.md` |
 | Admin edit section, student signup, CSRF tokens | Not done yet |
@@ -73,13 +73,12 @@ smart course planner/
 |   |-- drop.php                 drop section: transaction
 |   |-- admin_courses.php        admin: course CRUD
 |   |-- admin_sections.php       admin: add/delete sections, 1-2 meeting slots
-|-- demo/                        Small demo version for class (2 features)
-|   |-- index.php                Demo landing page
+|-- demo/                        Optional feature demo pages (2 features)
 |   |-- search.php               Araby: search & filter
 |   |-- enroll.php               Auvro: prerequisite check
 |   |-- header.php, footer.php, config.php, style.css
 |   |-- README.md
-|   |-- HANDOUT.md               What to say, click order, viva Q&A
+|   |-- HANDOUT.md               Showcase guide: tables, DB connection, login, features
 |-- database/
 |   |-- schema.sql               CREATE DATABASE + 10 tables
 |   |-- seed.sql                 Generated real data + demo users/grades
@@ -135,7 +134,7 @@ browser. Optional switches: `-KeepDb`, `-NoBrowser`, `-NoPause`.
    ```
    Open `http://127.0.0.1:8000/index.php`.
 
-4. For the small class demo, run `demo/search.php` and `demo/enroll.php` the same way
+4. For the optional feature demo pages, run `demo/search.php` and `demo/enroll.php` the same way
    (copy `demo` to `htdocs/demo` or `php -S 127.0.0.1:8000 -t demo`). See `demo/README.md`.
 
 ### Demo accounts (password for all: `password123`)
@@ -229,12 +228,17 @@ Regenerate: `python database/import_connect.py` (reads `connect.json`, writes `d
 
 ## Demo for class (17 Dec 2026)
 
-The small `demo/` folder shows **two features only, one per member**:
-- **Araby:** search and filter courses (`demo/search.php`)
-- **Auvro:** prerequisite check before adding a section (`demo/enroll.php`)
+The teacher's showcase checklist and where each item is shown:
 
-`demo/HANDOUT.md` has the speaking script, click order, how each feature works in depth, and viva
-questions with answers. Use it to prepare for tomorrow.
+| Checklist item | Where |
+|---|---|
+| Create and populate data tables as per schema | `database/schema.sql` + `database/seed.sql` in phpMyAdmin |
+| DB connection with frontend | `app/config.php`, `app/login.php` |
+| Feature 0: Login showcase | `http://localhost/smart_course_planner/index.php` |
+| Optional: Feature I per member | `demo/search.php` (Araby), `demo/enroll.php` (Auvro) |
+
+`demo/HANDOUT.md` is the short showcase guide: steps, what to say, expected results, and likely
+questions. The full app login and admin pages are used for the login showcase.
 
 ## Viva preparation
 

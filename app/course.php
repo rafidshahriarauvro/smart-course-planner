@@ -115,7 +115,7 @@ include 'header.php';
             </form>
           <?php endif; ?>
         <?php else: ?>
-          <a href="admin/sections.php?course=<?= urlencode($course['code']) ?>">Manage</a>
+          <a href="admin_sections.php?course=<?= urlencode($course['code']) ?>">Manage</a>
         <?php endif; ?>
       </td>
     </tr>

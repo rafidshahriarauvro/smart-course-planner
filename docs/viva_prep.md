@@ -1,6 +1,6 @@
 # Viva Prep - Smart Course Planner (CSE370, Section 07, Group 14)
 
-**Last updated:** 17 Dec 2026 (after demo build, UI redesign, XAMPP run script)
+**Last updated:** 17 Dec 2026 (after demo cleanup, simple UI, XAMPP run script)
 **Keep this file updated after every change.** Add new questions you get asked in viva.
 
 Team:
@@ -39,7 +39,7 @@ Done and tested on XAMPP (MariaDB 10.4, PHP 8.2):
   - drop section (`drop.php`): transaction + row lock
   - admin courses (`admin_courses.php`): list, add, edit, delete
   - admin sections (`admin_sections.php`): list, add with 1-2 meeting slots, delete
-- Demo folder for class demo: `demo/` with `HANDOUT.md` (Araby: search, Auvro: prerequisite check)
+- Demo folder for class demo: `demo/` with `HANDOUT.md` (showcase guide: schema/data, DB connection, login, optional feature per member)
 - Demo SQL for viva: `database/demo_queries.sql`
 
 Not done yet / possible next:
@@ -247,9 +247,13 @@ All are in `database/demo_queries.sql`.
 
 - **17 Dec 2026:** schema + importer + seed; full app (login, dashboard, discovery, prereq, clash, add/drop,
   admin courses/sections); demo folder + handout; this viva prep file.
-- **17 Dec 2026 (later):** polished UI for app and demo; demo landing page; `run.bat` / `run.ps1`
-  one-click XAMPP setup; `docs/SETUP.md`; expanded `demo/HANDOUT.md`; schema PDF renamed to `schema.pdf`;
-  old CLI prompt removed from repo; `Arabyhasan` invited as collaborator (write access).
+- **17 Dec 2026 (later):** simple clean UI for app and demo (plain navy header, cards, tables);
+  `run.bat` / `run.ps1` one-click XAMPP setup; `docs/SETUP.md`; `demo/HANDOUT.md` rewritten around the
+  teacher's showcase checklist (tables, DB connection, login, optional feature per member); schema PDF
+  renamed to `schema.pdf`; old CLI prompt removed from repo; `Arabyhasan` invited as collaborator
+  (write access).
+- **17 Dec 2026 (final):** demo trimmed to the two optional feature pages only (landing page removed);
+  UI restyled to look simple and real; handout updated.
 
 ## 10. TODO for next update
 

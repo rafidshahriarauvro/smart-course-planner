@@ -3,7 +3,7 @@
 #   1. Starts MySQL and Apache from XAMPP if they are not running
 #   2. Resets the database to clean demo data (schema.sql + seed.sql)
 #   3. Copies app/ and demo/ into htdocs
-#   4. Opens the full app and the demo in the browser
+#   4. Opens the full app (login) and the demo search page in the browser
 #
 # Usage (double-click run.bat is easier):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1
@@ -116,12 +116,12 @@ Write-Host '      Copied to C:\xampp\htdocs\smart_course_planner and C:\xampp\ht
 
 # 4. Open browser
 $appUrl = 'http://localhost/smart_course_planner/index.php'
-$demoUrl = 'http://localhost/demo/index.php'
+$demoUrl = 'http://localhost/demo/search.php'
 Write-Host '[4/4] Done.' -ForegroundColor Green
 Write-Host ''
 Write-Host 'Open these links:' -ForegroundColor Cyan
 Write-Host "  Full app : $appUrl"
-Write-Host "  Demo     : $demoUrl"
+Write-Host "  Demo     : $demoUrl  (prerequisite page: http://localhost/demo/enroll.php)"
 Write-Host ''
 Write-Host 'Accounts (password: password123):'
 Write-Host '  admin@bracu.ac.bd  (admin)'

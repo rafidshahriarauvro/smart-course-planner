@@ -1,5 +1,5 @@
 <?php
-// DEMO FEATURE (Araby): search and filter courses.
+// Optional feature (Araby): search and filter courses.
 require 'config.php';
 
 $q = trim($_GET['q'] ?? '');
@@ -35,16 +35,13 @@ $st = $pdo->prepare($sql);
 $st->execute($params);
 $courses = $st->fetchAll();
 
-$page_title = 'Search Courses - Smart Course Planner Demo';
+$page_title = 'Search Courses - Demo';
 $active = 'search';
 include 'header.php';
 ?>
-<section class="hero">
-  <span class="eyebrow">Feature 1 &middot; Araby</span>
-  <h1>Search &amp; Filter Courses</h1>
-  <p class="lead">Type a course code or title, or pick a day. The server builds a SQL query with
-     prepared statements, JOIN, LIKE, EXISTS and GROUP BY.</p>
-</section>
+<h1>Search and filter courses</h1>
+<p class="lead">Search by course code or title, or filter by day. The form sends a GET request;
+PHP runs a prepared SQL query on the database and prints the result.</p>
 
 <div class="card">
   <form method="get" action="search.php" class="filters">
@@ -58,7 +55,7 @@ include 'header.php';
     <button type="submit">Search</button>
     <a href="search.php">Clear</a>
   </form>
-  <p class="muted" style="margin:0"><?= count($courses) ?> course(s) shown (limit 50)</p>
+  <p class="muted" style="margin:0"><?= count($courses) ?> course(s) shown (max 50)</p>
 </div>
 
 <table>
@@ -68,7 +65,7 @@ include 'header.php';
   <tbody>
     <?php foreach ($courses as $c): ?>
       <tr>
-        <td><span class="code-pill"><?= e($c['code']) ?></span></td>
+        <td><span class="code"><?= e($c['code']) ?></span></td>
         <td><?= e($c['title']) ?></td>
         <td><?= e($c['credits']) ?></td>
         <td><?= e($c['prereq_text'] ?? '-') ?></td>
@@ -83,7 +80,7 @@ include 'header.php';
       </tr>
     <?php endforeach; ?>
     <?php if (!$courses): ?>
-      <tr><td colspan="6" class="muted">No course found. Try CSE370 or clear the filter.</td></tr>
+      <tr><td colspan="6" class="muted">No course found. Try CSE370.</td></tr>
     <?php endif; ?>
   </tbody>
 </table>
