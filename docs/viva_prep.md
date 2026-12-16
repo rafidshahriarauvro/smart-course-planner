@@ -256,6 +256,9 @@ All are in `database/demo_queries.sql`.
   UI restyled to look simple and real; handout updated.
 - **17 Dec 2026 (timetable):** weekly timetable grid added to the main app dashboard and to the demo
   prerequisite page (shows the selected student's registered sections, pre-registration style).
+- **17 Dec 2026 (rules + grey theme):** one section per course is now blocked in both the main app
+  and the demo; UI changed to a darker grey, Apple-like theme (grey page, dark grey top bar,
+  rounded cards, pill buttons, blue accent).
 
 ## 10. TODO for next update
 

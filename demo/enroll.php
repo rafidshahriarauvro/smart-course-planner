@@ -46,14 +46,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
         }
 
-        if ($sec['seats_taken'] >= $sec['seat_capacity']) {
-            throw new RuntimeException('BLOCKED. Section is full.');
-        }
-
+        // Same section already?
         $st = $pdo->prepare('SELECT 1 FROM registration WHERE user_id = ? AND section_id = ?');
         $st->execute([$student_id, $section_id]);
         if ($st->fetch()) {
             throw new RuntimeException('BLOCKED. Already registered in this section.');
+        }
+
+        // One course, one section only: another section of the same course already?
+        $st = $pdo->prepare(
+            'SELECT s.section_no FROM registration r JOIN section s ON s.section_id = r.section_id
+             WHERE r.user_id = ? AND s.course_id = ?'
+        );
+        $st->execute([$student_id, $sec['course_id']]);
+        $other = $st->fetch();
+        if ($other) {
+            throw new RuntimeException(
+                'BLOCKED. Already registered in ' . $sec['code'] . ' section ' . $other['section_no'] . '. Only one section per course is allowed.'
+            );
+        }
+
+        if ($sec['seats_taken'] >= $sec['seat_capacity']) {
+            throw new RuntimeException('BLOCKED. Section is full.');
         }
 
         $st = $pdo->prepare('INSERT INTO registration (user_id, section_id) VALUES (?, ?)');
@@ -182,6 +196,7 @@ The server checks the PREREQUISITE and GRADE tables before it adds the section.<
       <li>Choose <strong>Araby</strong>, click Add: blocked (no CSE221).</li>
       <li>Choose <strong>Rafid</strong>, click Add: allowed (has CSE221).</li>
       <li>Click Add again as Rafid: blocked (already registered).</li>
+      <li>Choose another CSE370 section as Rafid: blocked (one section per course only).</li>
       <li>Look at the timetable below: CSE370 appears on MON and WED.</li>
     </ol>
   </div>

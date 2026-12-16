@@ -236,7 +236,7 @@ The teacher's showcase checklist and where each item is shown:
 | Create and populate data tables as per schema | `database/schema.sql` + `database/seed.sql` in phpMyAdmin |
 | DB connection with frontend | `app/config.php`, `app/login.php` |
 | Feature 0: Login showcase | `http://localhost/smart_course_planner/index.php` |
-| Optional: Feature I per member | `demo/search.php` (Araby), `demo/enroll.php` (Auvro, with weekly timetable) |
+| Optional: Feature I per member | `demo/search.php` (Araby), `demo/enroll.php` (Auvro, prerequisite check + one section per course + weekly timetable) |
 
 `demo/HANDOUT.md` is the short showcase guide: steps, what to say, expected results, and likely
 questions. The full app login and admin pages are used for the login showcase.

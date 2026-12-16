@@ -242,6 +242,8 @@ ORDER BY c.code LIMIT 50;
    - Green: `ALLOWED. CSE370 section 01 added. Prerequisite checked.`
 4. Click **Add Section** again as Rafid.
    - Red: `BLOCKED. Already registered in this section.`
+   - Pick another CSE370 section and click Add: red `BLOCKED. Already registered in CSE370
+     section 01. Only one section per course is allowed.`
 5. Look at the **Weekly timetable** below the form (for the selected student).
    - After Rafid adds CSE370, a CSE370 block appears on **MON** and **WED** at 11:00-12:20.
    - Choose **Araby** and click Add (blocked): his timetable stays empty.
@@ -319,11 +321,13 @@ The `demo/` pages are reduced versions of real project features. In the main app
 | Prerequisite check | Add button on course page | `app/register.php` |
 | Clash + seats + drop | Find Courses + My Routine | `app/register.php`, `app/drop.php` |
 | Weekly timetable (pre-reg style) | My Routine (student dashboard) | `app/dashboard.php` |
+| One section per course | Add check in course page and demo | `app/register.php`, `demo/enroll.php` |
 | Admin CRUD | Manage Courses / Sections | `app/admin_courses.php`, `app/admin_sections.php` |
 
 Try in main app: login as Araby -> CSE370 -> Add any section -> blocked (needs CSE221).
-Login as Rafid -> CSE370 -> Add section 01 -> allowed. Then open **My Routine**: the weekly
-timetable shows CSE370 on MON and WED at 11:00-12:20. Drop it and the block disappears.
+Login as Rafid -> CSE370 -> Add section 01 -> allowed. Add any other CSE370 section -> blocked
+(one section per course). Then open **My Routine**: the weekly timetable shows CSE370 on MON and
+WED at 11:00-12:20. Drop it and the block disappears.
 
 ---
 

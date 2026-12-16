@@ -48,7 +48,7 @@ try {
     );
     $st->execute([$uid, $sec['course_id']]);
     if ($st->fetch()) {
-        throw new RuntimeException('You are already registered in another section of ' . $sec['code'] . '.');
+        throw new RuntimeException('You are already registered in ' . $sec['code'] . '. Only one section per course is allowed. Drop it first.');
     }
 
     // 4. Seat check.
