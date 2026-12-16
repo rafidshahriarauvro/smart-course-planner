@@ -1,6 +1,6 @@
 # Viva Prep - Smart Course Planner (CSE370, Section 07, Group 14)
 
-**Last updated:** 17 Dec 2026 (after demo build)
+**Last updated:** 17 Dec 2026 (after demo build, UI redesign, XAMPP run script)
 **Keep this file updated after every change.** Add new questions you get asked in viva.
 
 Team:
@@ -54,7 +54,7 @@ Not done yet / possible next:
 
 ## 3. Database schema (10 tables)
 
-Source of truth: `smart_course_planner_schema_sketch real.pdf`, plus two changes needed by the features:
+Source of truth: `schema.pdf` (the schema sketch), plus two changes needed by the features:
 a `users` table (login + admin) and a `registration` table (real add/drop). `plan`, `plan_item`, `preference`
 from the sketch are not built (not in the 6 features).
 
@@ -247,6 +247,9 @@ All are in `database/demo_queries.sql`.
 
 - **17 Dec 2026:** schema + importer + seed; full app (login, dashboard, discovery, prereq, clash, add/drop,
   admin courses/sections); demo folder + handout; this viva prep file.
+- **17 Dec 2026 (later):** polished UI for app and demo; demo landing page; `run.bat` / `run.ps1`
+  one-click XAMPP setup; `docs/SETUP.md`; expanded `demo/HANDOUT.md`; schema PDF renamed to `schema.pdf`;
+  old CLI prompt removed from repo; `Arabyhasan` invited as collaborator (write access).
 
 ## 10. TODO for next update
 

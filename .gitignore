@@ -4,3 +4,6 @@ database/.demo_hash
 *.tmp
 .DS_Store
 Thumbs.db
+
+# old planning notes kept only on this PC
+CLI_IMPLEMENTATION_MASTER_PROMPT.md

@@ -92,7 +92,7 @@ $sections = $pdo->query(
      ORDER BY s.section_no"
 )->fetchAll();
 
-// What CSE370 requires, and who has passed it.
+// What CSE370 requires.
 $prereqs = $pdo->query(
     "SELECT pc.code FROM prerequisite p
      JOIN course cc ON cc.course_id = p.course_id
@@ -100,6 +100,7 @@ $prereqs = $pdo->query(
      WHERE cc.code = 'CSE370'"
 )->fetchAll();
 
+// Who has passed CSE221.
 $grades = $pdo->query(
     "SELECT u.name, c.code, g.grade
      FROM grade g
@@ -108,55 +109,79 @@ $grades = $pdo->query(
      WHERE c.code = 'CSE221'
      ORDER BY u.user_id"
 )->fetchAll();
+
+$page_title = 'Prerequisite Check - Smart Course Planner Demo';
+$active = 'enroll';
+include 'header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Demo - Prerequisite Check</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<header>
-  <span class="brand">Smart Course Planner &middot; Demo</span>
-  <nav><a href="search.php">1. Search Courses (Araby)</a><a href="enroll.php">2. Prerequisite Check (Auvro)</a></nav>
-</header>
-<main>
-  <h1>Feature 2 (Auvro): Prerequisite Check</h1>
-  <p class="muted">CSE370 requires <?= e(implode(', ', array_column($prereqs, 'code'))) ?>.
-     The database checks the PREREQUISITE table and the student's GRADE table. No grade means blocked.</p>
+<section class="hero">
+  <span class="eyebrow alt">Feature 2 &middot; Auvro</span>
+  <h1>Prerequisite Check</h1>
+  <p class="lead">CSE370 requires <strong><?= e(implode(', ', array_column($prereqs, 'code'))) ?></strong>.
+     The server checks the PREREQUISITE table and the student's GRADE table. No passing grade means blocked.</p>
+</section>
 
-  <?php if ($msg): ?><div class="flash <?= e($type) ?>"><?= e($msg) ?></div><?php endif; ?>
+<?php if ($msg): ?><div class="flash <?= e($type) ?>"><?= e($msg) ?></div><?php endif; ?>
 
+<div class="grid-2">
   <div class="card">
     <h2>Who has passed CSE221?</h2>
     <table>
-      <tr><th>Student</th><th>CSE221 Grade</th></tr>
+      <tr><th>Student</th><th>CSE221 Grade</th><th>Can add CSE370?</th></tr>
       <?php foreach ($students as $s): ?>
         <?php $g = null; foreach ($grades as $row) { if ($row['name'] === $s['name']) { $g = $row['grade']; } } ?>
         <tr>
           <td><?= e($s['name']) ?></td>
-          <td><?= $g ? e($g) : 'Not completed' ?></td>
+          <td><?= $g ? '<span class="tag ok">' . e($g) . '</span>' : '<span class="tag bad">Not completed</span>' ?></td>
+          <td><?= $g ? '<span class="tag ok">Allowed</span>' : '<span class="tag bad">Blocked</span>' ?></td>
         </tr>
       <?php endforeach; ?>
     </table>
+    <p class="muted" style="margin-top:10px">The check is on the server. The page only shows the result.</p>
   </div>
 
   <div class="card">
     <h2>Try to add a CSE370 section</h2>
-    <form method="post" action="enroll.php">
-      <select name="student_id">
-        <?php foreach ($students as $s): ?>
-          <option value="<?= e($s['user_id']) ?>"><?= e($s['name']) ?></option>
-        <?php endforeach; ?>
-      </select>
-      <select name="section_id">
-        <?php foreach ($sections as $s): ?>
-          <option value="<?= e($s['section_id']) ?>">
-            Sec <?= e($s['section_no']) ?> &middot; <?= e($s['meetings'] ?? 'No fixed time') ?> &middot; seats <?= e($s['seats_taken']) ?>/<?= e($s['seat_capacity']) ?>
-          </option>
-        <?php endforeach; ?>
-      </select>
+    <form method="post" action="enroll.php" class="enroll-form">
+      <div>
+        <label for="student_id">Student</label>
+        <select name="student_id" id="student_id">
+          <?php foreach ($students as $s): ?>
+            <option value="<?= e($s['user_id']) ?>"><?= e($s['name']) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div>
+        <label for="section_id">Section</label>
+        <select name="section_id" id="section_id">
+          <?php foreach ($sections as $s): ?>
+            <option value="<?= e($s['section_id']) ?>">
+              Sec <?= e($s['section_no']) ?> &middot; <?= e($s['meetings'] ?? 'No fixed time') ?> &middot; seats <?= e($s['seats_taken']) ?>/<?= e($s['seat_capacity']) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
       <button type="submit">Add Section</button>
     </form>
-    <p class="muted">Try Rafid (has CSE221) = allowed. Try Araby (no CSE221) = blocked. Re-import seed.sql to reset demo data.</p>
+    <ol class="steps">
+      <li>Choose <strong>Araby</strong> and click Add: blocked, no CSE221.</li>
+      <li>Choose <strong>Rafid</strong> and click Add: allowed, registration row is saved.</li>
+      <li>Click Add again as Rafid: blocked, already registered.</li>
+    </ol>
+    <p class="muted">Re-import <code>database/seed.sql</code> to reset demo data.</p>
   </div>
-</main>
-</body>
-</html>
+</div>
+
+<div class="card">
+  <h2>The check inside the code</h2>
+  <div class="sql">SELECT pc.code FROM prerequisite p
+JOIN course pc ON pc.course_id = p.prereq_course_id
+WHERE p.course_id = ?
+  AND NOT EXISTS (
+    SELECT 1 FROM grade g
+    WHERE g.user_id = ? AND g.course_id = p.prereq_course_id AND g.grade &lt;&gt; 'F'
+  );</div>
+  <p class="muted" style="margin-top:10px">Empty result = all prerequisites passed.
+     Then: lock section row (<code>FOR UPDATE</code>), insert registration, add 1 to seats_taken, commit.</p>
+</div>
+<?php include 'footer.php'; ?>

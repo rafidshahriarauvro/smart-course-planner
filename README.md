@@ -30,6 +30,9 @@ database project that we can explain completely in viva.
 | Demo folder for class demo (one feature per member) | Done: `demo/` + `demo/HANDOUT.md` |
 | Viva prep notes | Living file: `docs/viva_prep.md` |
 | Viva demo SQL | `database/demo_queries.sql` |
+| Polished UI (app + demo) | Done: shared design, cards, badges, responsive layout |
+| One-click run script (XAMPP) | Done: `run.bat` (calls `run.ps1`) |
+| Setup guide | Done: `docs/SETUP.md` |
 | Admin edit section, student signup, CSRF tokens | Not done yet |
 | Screenshots / ERD image in repo | Not done yet |
 
@@ -71,11 +74,12 @@ smart course planner/
 |   |-- admin_courses.php        admin: course CRUD
 |   |-- admin_sections.php       admin: add/delete sections, 1-2 meeting slots
 |-- demo/                        Small demo version for class (2 features)
+|   |-- index.php                Demo landing page
 |   |-- search.php               Araby: search & filter
 |   |-- enroll.php               Auvro: prerequisite check
+|   |-- header.php, footer.php, config.php, style.css
 |   |-- README.md
 |   |-- HANDOUT.md               What to say, click order, viva Q&A
-|   |-- config.php, style.css
 |-- database/
 |   |-- schema.sql               CREATE DATABASE + 10 tables
 |   |-- seed.sql                 Generated real data + demo users/grades
@@ -83,17 +87,25 @@ smart course planner/
 |   |-- demo_queries.sql         Queries to show in viva
 |-- docs/
 |   |-- viva_prep.md             Viva prep (keep updating)
+|   |-- SETUP.md                 Detailed setup, run script, troubleshooting
 |-- connect.json                 Real BRACU Connect data (Fall 2026)
-|-- smart_course_planner_schema_sketch real.pdf   Schema sketch (source of truth)
+|-- schema.pdf                   Schema sketch (source of truth)
 |-- Smart Course Planner - Final Project Proposal.pdf
+|-- run.bat / run.ps1            One-click setup and run for XAMPP
 |-- README.md                    This file
-|-- CLI_IMPLEMENTATION_MASTER_PROMPT.md
 ```
 
 ---
 
 ## Setup on XAMPP (Windows)
 
+**Fast way:** double-click **`run.bat`**. It starts MySQL and Apache (if needed), loads
+`database/schema.sql` + `database/seed.sql`, copies `app/` and `demo/` to `htdocs`, and opens the
+browser. Optional switches: `-KeepDb`, `-NoBrowser`, `-NoPause`.
+
+**Detailed guide + troubleshooting:** `docs/SETUP.md`.
+
+**Manual way:**
 1. Open XAMPP Control Panel. Start **MySQL** and **Apache**.
 2. Load the database. Pick one method:
 
@@ -144,7 +156,7 @@ Quick test cases:
 
 ## Database design (10 tables)
 
-Based on `smart_course_planner_schema_sketch real.pdf`, plus two additions needed by the 6 features.
+Based on `schema.pdf`, plus two additions needed by the 6 features.
 
 | Table | Key fields |
 |---|---|
@@ -175,8 +187,7 @@ Key design decisions:
 - Changes made: many prerequisites via `prerequisite` table; multi-day sections via `section_slot` +
   `time_slot`; rooms and faculty as real tables; grades in `grade`; `completed_credits` computed;
   faculty have no login; registration table added for real add/drop.
-- Old spec files (`Smart Course Planner - Final Project Proposal.pdf`, `CLI_IMPLEMENTATION_MASTER_PROMPT.md`)
-  are kept for history.
+- The old proposal (`Smart Course Planner - Final Project Proposal.pdf`) is kept for history.
 
 ### SQL concepts we demonstrate
 - JOIN (inner, left), LEFT JOIN for optional faculty/room

@@ -34,20 +34,20 @@ $sql .= ' GROUP BY c.course_id, c.code, c.title, c.credits, c.prereq_text ORDER 
 $st = $pdo->prepare($sql);
 $st->execute($params);
 $courses = $st->fetchAll();
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Demo - Search Courses</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<header>
-  <span class="brand">Smart Course Planner &middot; Demo</span>
-  <nav><a href="search.php">1. Search Courses (Araby)</a><a href="enroll.php">2. Prerequisite Check (Auvro)</a></nav>
-</header>
-<main>
-  <h1>Feature 1 (Araby): Search &amp; Filter Courses</h1>
-  <p class="muted">Type a course code or title, or pick a day. The server builds a SQL query with prepared statements.</p>
 
-  <form method="get" action="search.php">
+$page_title = 'Search Courses - Smart Course Planner Demo';
+$active = 'search';
+include 'header.php';
+?>
+<section class="hero">
+  <span class="eyebrow">Feature 1 &middot; Araby</span>
+  <h1>Search &amp; Filter Courses</h1>
+  <p class="lead">Type a course code or title, or pick a day. The server builds a SQL query with
+     prepared statements, JOIN, LIKE, EXISTS and GROUP BY.</p>
+</section>
+
+<div class="card">
+  <form method="get" action="search.php" class="filters">
     <input type="text" name="q" value="<?= e($q) ?>" placeholder="Example: CSE370 or database">
     <select name="day">
       <option value="">Any day</option>
@@ -58,22 +58,33 @@ $courses = $st->fetchAll();
     <button type="submit">Search</button>
     <a href="search.php">Clear</a>
   </form>
+  <p class="muted" style="margin:0"><?= count($courses) ?> course(s) shown (limit 50)</p>
+</div>
 
-  <p class="muted"><?= count($courses) ?> course(s) shown (limit 50)</p>
-  <table>
+<table>
+  <thead>
     <tr><th>Code</th><th>Title</th><th>Credits</th><th>Prerequisite</th><th>Sections</th><th>Open Seats</th></tr>
+  </thead>
+  <tbody>
     <?php foreach ($courses as $c): ?>
       <tr>
-        <td><?= e($c['code']) ?></td>
+        <td><span class="code-pill"><?= e($c['code']) ?></span></td>
         <td><?= e($c['title']) ?></td>
         <td><?= e($c['credits']) ?></td>
         <td><?= e($c['prereq_text'] ?? '-') ?></td>
         <td><?= e($c['sections']) ?></td>
-        <td><?= e($c['open_seats']) ?></td>
+        <td>
+          <?php if ($c['open_seats'] > 0): ?>
+            <span class="tag ok"><?= e($c['open_seats']) ?> open</span>
+          <?php else: ?>
+            <span class="tag bad">Full</span>
+          <?php endif; ?>
+        </td>
       </tr>
     <?php endforeach; ?>
-    <?php if (!$courses): ?><tr><td colspan="6" class="muted">No course found.</td></tr><?php endif; ?>
-  </table>
-</main>
-</body>
-</html>
+    <?php if (!$courses): ?>
+      <tr><td colspan="6" class="muted">No course found. Try CSE370 or clear the filter.</td></tr>
+    <?php endif; ?>
+  </tbody>
+</table>
+<?php include 'footer.php'; ?>

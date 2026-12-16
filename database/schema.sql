@@ -1,5 +1,5 @@
 -- Smart Course Planner - MySQL 8 / InnoDB schema
--- Based on: smart_course_planner_schema_sketch real.pdf
+-- Based on: schema.pdf (the schema sketch)
 -- Changes from sketch:
 --   * users replaces student (admin + student in one table, with login)
 --   * completed_credits removed (computed: SUM of passed course credits)
