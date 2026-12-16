@@ -9,7 +9,7 @@ database project that we can explain completely in viva.
 
 **Repo:** https://github.com/rafidshahriarauvro/smart-course-planner (private)
 
-**Last updated:** 17 Dec 2026 (demo matches teacher's showcase checklist, simple UI)
+**Last updated:** 17 Dec 2026 (lab PC guide + one-page project overview PDF added)
 
 ---
 
@@ -33,6 +33,8 @@ database project that we can explain completely in viva.
 | Simple clean UI (app + demo) | Done: plain CSS, navy header, tables, cards |
 | One-click run script (XAMPP) | Done: `run.bat` (calls `run.ps1`) |
 | Setup guide | Done: `docs/SETUP.md` |
+| Lab PC guide (what to copy, run, and which file shows each part) | Done: `LAB_PC_GUIDE.md` |
+| One-page project overview PDF (monotone, features + owners) | Done: `Smart Course Planner - Project Overview.pdf` (source: `docs/project_overview.html`) |
 | Admin edit section, student signup, CSRF tokens | Not done yet |
 | Screenshots / ERD image in repo | Not done yet |
 
@@ -88,9 +90,12 @@ smart course planner/
 |-- docs/
 |   |-- viva_prep.md             Viva prep (keep updating)
 |   |-- SETUP.md                 Detailed setup, run script, troubleshooting
+|   |-- project_overview.html    Source of the one-page overview PDF (regenerate with Chrome)
 |-- connect.json                 Real BRACU Connect data (Fall 2026)
 |-- schema.pdf                   Schema sketch (source of truth)
 |-- Smart Course Planner - Final Project Proposal.pdf
+|-- Smart Course Planner - Project Overview.pdf   One-page summary: features, owners, demo
+|-- LAB_PC_GUIDE.md              What to copy to the lab PC, how to run, file map for questions
 |-- run.bat / run.ps1            One-click setup and run for XAMPP
 |-- README.md                    This file
 ```
@@ -240,6 +245,10 @@ The teacher's showcase checklist and where each item is shown:
 
 `demo/HANDOUT.md` is the short showcase guide: steps, what to say, expected results, and likely
 questions. The full app login and admin pages are used for the login showcase.
+
+**For the lab PC:** read `LAB_PC_GUIDE.md`. It lists what to copy, how to start the demo, the
+links to open, and which file answers each question. The one-page summary is
+`Smart Course Planner - Project Overview.pdf`.
 
 ## Viva preparation
 

@@ -1,6 +1,6 @@
 # Viva Prep - Smart Course Planner (CSE370, Section 07, Group 14)
 
-**Last updated:** 17 Dec 2026 (after demo cleanup, simple UI, XAMPP run script)
+**Last updated:** 17 Dec 2026 (lab PC guide, one-page overview PDF)
 **Keep this file updated after every change.** Add new questions you get asked in viva.
 
 Team:
@@ -259,6 +259,9 @@ All are in `database/demo_queries.sql`.
 - **17 Dec 2026 (rules + grey theme):** one section per course is now blocked in both the main app
   and the demo; UI changed to a darker grey, Apple-like theme (grey page, dark grey top bar,
   rounded cards, pill buttons, blue accent).
+- **17 Dec 2026 (lab PC):** added `LAB_PC_GUIDE.md` (what to copy, how to run, which file shows
+  each part) and `Smart Course Planner - Project Overview.pdf` (one page, monotone, features and
+  owners), source in `docs/project_overview.html`; README updated.
 
 ## 10. TODO for next update
 

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!-- Source for "Smart Course Planner - Project Overview.pdf" (single A4 page, monochrome).
+     Regenerate from the project folder:
+     chrome --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="Smart Course Planner - Project Overview.pdf" "file:///.../docs/project_overview.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Course Planner - Project Overview</title>
+<style>
+  @page { size: A4; margin: 7.5mm 8.5mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #111;
+    font-size: 7pt;
+    line-height: 1.24;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .band {
+    background: #111;
+    color: #fff;
+    padding: 3.6mm 5mm 3mm 5mm;
+    border-radius: 2mm;
+  }
+  .band h1 {
+    margin: 0;
+    font-size: 15.5pt;
+    letter-spacing: 1pt;
+    font-weight: 700;
+    line-height: 1.05;
+  }
+  .band .right {
+    float: right;
+    text-align: right;
+    font-size: 7pt;
+    line-height: 1.32;
+    padding-top: 0.8mm;
+    color: #ddd;
+  }
+  .band .sub {
+    margin-top: 1.8mm;
+    font-size: 7pt;
+    color: #e8e8e8;
+    border-top: 0.3mm solid #555;
+    padding-top: 1.4mm;
+    line-height: 1.35;
+  }
+  .band .sub b { color: #fff; }
+  .clear { clear: both; }
+
+  .stats {
+    display: flex;
+    margin-top: 1.5mm;
+    border: 0.35mm solid #111;
+    border-radius: 1.4mm;
+    overflow: hidden;
+  }
+  .stat {
+    flex: 1;
+    padding: 0.85mm 1.2mm;
+    text-align: center;
+    border-right: 0.35mm solid #111;
+  }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: 10pt; line-height: 1.08; }
+  .stat span { font-size: 5.9pt; text-transform: uppercase; letter-spacing: 0.35pt; color: #333; }
+
+  h2 {
+    margin: 1.8mm 0 0.9mm 0;
+    font-size: 7.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.7pt;
+    padding-bottom: 0.5mm;
+    border-bottom: 0.45mm solid #111;
+  }
+  h2 .tag { font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 6.6pt; color: #444; }
+
+  p { margin: 0; }
+  .lead { font-size: 7.2pt; margin-top: 1.4mm; line-height: 1.28; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: #111;
+    color: #fff;
+    text-align: left;
+    font-size: 6.2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.4pt;
+    padding: 0.8mm 1.2mm;
+  }
+  td {
+    padding: 0.68mm 1.2mm;
+    border-bottom: 0.25mm solid #b5b5b5;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f2f2f2; }
+  td.num { font-weight: 700; width: 4.5mm; text-align: center; }
+  td.owner { font-weight: 700; white-space: nowrap; width: 11mm; font-size: 7.2pt; }
+  td.feat { font-weight: 700; width: 45mm; }
+  td.feat .files {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 6.1pt;
+    font-weight: 400;
+    color: #333;
+    margin-top: 0.5mm;
+    line-height: 1.2;
+  }
+  td.feat .demos { font-weight: 400; font-size: 6.3pt; color: #333; }
+
+  .box {
+    border: 0.35mm solid #111;
+    border-radius: 1.4mm;
+    padding: 1mm 1.9mm 0.9mm 1.9mm;
+  }
+  .box h3 {
+    margin: 0 0 0.8mm 0;
+    font-size: 6.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+  }
+  ul { margin: 0; padding-left: 3.1mm; }
+  li { margin-bottom: 0.45mm; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 6.5pt; }
+
+  .dbcols { column-count: 2; column-gap: 5mm; }
+  .dbcols li { break-inside: avoid; font-size: 6.6pt; line-height: 1.24; }
+  .dbcols b { font-family: Consolas, "Courier New", monospace; font-size: 6.7pt; }
+
+  .rulecols { column-count: 2; column-gap: 5mm; }
+  .rulecols li { break-inside: avoid; font-size: 6.7pt; line-height: 1.25; margin-bottom: 0.55mm; }
+
+  .data {
+    margin-top: 0.8mm;
+    background: #f2f2f2;
+    border-left: 1mm solid #111;
+    padding: 0.8mm 1.8mm;
+    font-size: 6.8pt;
+    line-height: 1.3;
+  }
+
+  .demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+  .demo .box { border: none; padding: 0; }
+  .kv { margin-bottom: 0.7mm; }
+  .kv b { text-transform: uppercase; font-size: 6.1pt; letter-spacing: 0.4pt; color: #333; display: block; margin-bottom: 0.3mm; }
+  .pill {
+    display: inline-block;
+    border: 0.3mm solid #111;
+    border-radius: 1mm;
+    padding: 0 1mm;
+    margin: 0 0.6mm 0.5mm 0;
+    font-size: 6.6pt;
+    background: #f2f2f2;
+  }
+  .demo ul { font-size: 6.9pt; }
+  .demo li { margin-bottom: 0.4mm; }
+
+  .footer {
+    margin-top: 1.2mm;
+    border-top: 0.45mm solid #111;
+    padding-top: 0.8mm;
+    font-size: 6.5pt;
+    color: #222;
+    display: flex;
+    justify-content: space-between;
+    gap: 4mm;
+    line-height: 1.3;
+  }
+  .footer .r { text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="right">
+    CSE370 Database Systems Lab<br>
+    Section 07 &middot; Group 14<br>
+    BRAC University
+  </div>
+  <h1>SMART COURSE PLANNER</h1>
+  <div class="clear"></div>
+  <div class="sub">
+    <b>MD. Araby Hassan (23201200)</b> &nbsp;&middot;&nbsp; <b>Rafid Shahriar Auvro</b>
+    &nbsp;&nbsp;|&nbsp;&nbsp; Plain PHP 8 + PDO &middot; MySQL/MariaDB (XAMPP) &middot; HTML/CSS &middot; no framework, ORM or Composer<br>
+    Repo: github.com/rafidshahriarauvro/smart-course-planner
+  </div>
+</div>
+
+<p class="lead">
+<b>What it is:</b> a course registration website for BRACU students. A student logs in, searches courses and adds a section. The server blocks the add if a prerequisite is not passed, the section clashes with a registered section, the section is full, or the student already holds the same course. Admins manage courses and sections. All data is real BRACU Connect data (Fall 2026).
+</p>
+
+<div class="stats">
+  <div class="stat"><b>10</b><span>tables (InnoDB)</span></div>
+  <div class="stat"><b>531</b><span>courses</span></div>
+  <div class="stat"><b>2060</b><span>sections</span></div>
+  <div class="stat"><b>357</b><span>prerequisite rows</span></div>
+  <div class="stat"><b>3895</b><span>section meetings</span></div>
+  <div class="stat"><b>3</b><span>demo users</span></div>
+</div>
+
+<h2>Features and ownership <span class="tag">&mdash; who built what, and where it lives</span></h2>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Feature / files</th>
+      <th>What it does / rule</th>
+      <th>Owner</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num">0</td>
+      <td class="feat">Login showcase (role-based auth)
+        <div class="files">app/index.php, login.php<br>app/logout.php, functions.php</div>
+      </td>
+      <td>Email + password login; bcrypt hash (<code>password_hash</code> / <code>password_verify</code>). Session stores safe fields only. Redirect by role: student &rarr; My Routine, admin &rarr; Manage Courses. Admin pages call <code>require_admin()</code> on the server. Logout destroys the session.</td>
+      <td class="owner">Araby</td>
+    </tr>
+    <tr>
+      <td class="num">1</td>
+      <td class="feat">Admin course management
+        <div class="files">app/admin_courses.php</div>
+      </td>
+      <td>List, search, add, edit and delete courses.</td>
+      <td class="owner">Araby</td>
+    </tr>
+    <tr>
+      <td class="num">2</td>
+      <td class="feat">Admin section management
+        <div class="files">app/admin_sections.php</div>
+      </td>
+      <td>List, add a section with 1&ndash;2 meeting slots, delete a section.</td>
+      <td class="owner">Araby</td>
+    </tr>
+    <tr>
+      <td class="num">3</td>
+      <td class="feat">Course search + day filter <span class="demos">(demo: search.php)</span>
+        <div class="files">app/courses.php, course.php<br>demo/search.php</div>
+      </td>
+      <td>Text search on code and title (<code>LIKE</code>), day filter with <code>EXISTS</code> so rows are not repeated, section count with <code>COUNT</code>, open seats with <code>SUM(seat_capacity - seats_taken)</code>. Course detail shows sections, prerequisite status and the Add button.</td>
+      <td class="owner">Araby</td>
+    </tr>
+    <tr>
+      <td class="num">4</td>
+      <td class="feat">Prerequisite check <span class="demos">(demo: enroll.php)</span>
+        <div class="files">app/register.php<br>demo/enroll.php</div>
+      </td>
+      <td>Every row in <code>prerequisite</code> must be passed. Passed = a <code>grade</code> row with grade &ne; 'F'. One <code>NOT EXISTS</code> query returns all missing prerequisites: empty result = allowed, any row = blocked with the missing code.</td>
+      <td class="owner">Auvro</td>
+    </tr>
+    <tr>
+      <td class="num">5</td>
+      <td class="feat">Time clash detection
+        <div class="files">app/register.php</div>
+      </td>
+      <td>Same day and overlapping time: <code>new_start &lt; old_end AND old_start &lt; new_end</code>. Strict <code>&lt;</code> means back-to-back classes do not clash. A section with zero slots (project/thesis) never clashes.</td>
+      <td class="owner">Auvro</td>
+    </tr>
+    <tr>
+      <td class="num">6</td>
+      <td class="feat">Add &amp; drop with safe seats
+        <div class="files">app/register.php, drop.php</div>
+      </td>
+      <td>One transaction: <code>BEGIN</code> &rarr; <code>SELECT ... FOR UPDATE</code> on the section row &rarr; checks &rarr; <code>INSERT registration</code> + <code>seats_taken &plusmn; 1</code> &rarr; <code>COMMIT</code>, or <code>ROLLBACK</code> on failure. The row lock stops two students taking the last seat.</td>
+      <td class="owner">Auvro</td>
+    </tr>
+    <tr>
+      <td class="num">+</td>
+      <td class="feat">Weekly timetable + one section per course
+        <div class="files">app/dashboard.php, functions.php<br>demo/enroll.php</div>
+      </td>
+      <td>Pre-registration style grid (SUN&ndash;THU, hour rows, blocks from slot minutes) from the student's registered sections. Drop removes its block. A second section of the same course is always blocked in both the main app and the demo.</td>
+      <td class="owner">Auvro</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Database <span class="tag">&mdash; 10 tables, InnoDB, follows schema.pdf (plus users and registration)</span></h2>
+<div class="box">
+  <h3>Tables and key fields</h3>
+  <ul class="dbcols">
+    <li><b>users</b> &mdash; user_id PK, name, email UNIQUE, password_hash, role ENUM('student','admin'), program</li>
+    <li><b>faculty</b> &mdash; faculty_id PK, name, initial UNIQUE, department (no login)</li>
+    <li><b>room</b> &mdash; room_id PK, building, room_no, capacity NULL; UNIQUE(building, room_no)</li>
+    <li><b>time_slot</b> &mdash; slot_id PK, day ENUM, start_time, end_time; CHECK start &lt; end</li>
+    <li><b>course</b> &mdash; course_id PK, code UNIQUE, title, credits, prereq_text (display only)</li>
+    <li><b>prerequisite</b> &mdash; PK(course_id, prereq_course_id); many rows per course = AND rule</li>
+    <li><b>section</b> &mdash; section_id PK, course_id, faculty_id NULL, room_id NULL, section_no, seat_capacity, seats_taken, semester; CHECK seats_taken &le; seat_capacity; UNIQUE(course_id, section_no, semester)</li>
+    <li><b>section_slot</b> &mdash; PK(section_id, slot_id); 2+ rows = multi-day; 0 rows = no fixed time</li>
+    <li><b>grade</b> &mdash; PK(user_id, course_id), grade, semester; passed = grade &ne; 'F'</li>
+    <li><b>registration</b> &mdash; reg_id PK, user_id, section_id, registered_at; UNIQUE(user_id, section_id)</li>
+  </ul>
+  <div class="data">
+    <b>Source:</b> connect.json, BRACU Connect Fall 2026 (2113 section records) &rarr; 531 courses &middot; 2060 sections &middot; 357 prerequisite rows &middot; 3895 section-slot meetings &middot; 112 time slots &middot; 363 faculty &middot; 150 rooms &middot; 25 no-meeting sections kept &middot; 3 users (1 admin, 2 students).
+    <b>Cleaning:</b> 53 zero-capacity sections dropped; seats capped at capacity; TBA faculty &rarr; NULL; lab schedules ignored; OR prerequisite rules kept as text only; users and grades are hand-made demo data.
+  </div>
+</div>
+
+<div class="box" style="margin-top:1.3mm;">
+  <h3>Rules and SQL concepts we show</h3>
+  <ul class="rulecols">
+    <li><b>One place for seats:</b> PHP transaction + <code>FOR UPDATE</code>; the CHECK constraint is the safety net. No trigger.</li>
+    <li><b>One section per course:</b> UNIQUE(user_id, section_id) stops the same section twice; code blocks a second section of the same course.</li>
+    <li><b>Completed credits are not stored:</b> <code>SUM(course.credits)</code> over passed <code>grade</code> rows.</li>
+    <li><b>Safe queries:</b> prepared statements with <code>?</code> for every user value; output escaped with <code>htmlspecialchars</code>; role checked on the server, not by hiding links.</li>
+    <li><b>Many-to-many:</b> students &harr; sections via <code>registration</code>; sections &harr; time slots via <code>section_slot</code>; courses &harr; prerequisites via <code>prerequisite</code>.</li>
+    <li><b>SQL used:</b> JOIN / LEFT JOIN, GROUP BY + COUNT / SUM, LIKE, EXISTS / NOT EXISTS, transactions (COMMIT / ROLLBACK), foreign keys (CASCADE / SET NULL), UNIQUE, CHECK, ENUM, composite primary keys.</li>
+    <li><b>Normal form:</b> tables are in 3NF. <code>seats_taken</code> and <code>prereq_text</code> are deliberate, documented exceptions.</li>
+    <li><b>Ready-to-run SQL:</b> <code>database/demo_queries.sql</code> &mdash; 10+ queries for viva.</li>
+  </ul>
+</div>
+
+<h2>Demo <span class="tag">&mdash; double-click run.bat &rarr; browser opens &rarr; open phpMyAdmin in a second tab</span></h2>
+<div class="demo">
+  <div class="box">
+    <div class="kv">
+      <b>Accounts (password: <code>password123</code>)</b>
+      <span class="pill">admin@bracu.ac.bd &middot; admin</span>
+      <span class="pill">rafid@bracu.ac.bd &middot; passed CSE221 (A)</span>
+      <span class="pill">araby@bracu.ac.bd &middot; no CSE221</span>
+    </div>
+    <div class="kv">
+      <b>Pages</b>
+      Main app: <code>http://localhost/smart_course_planner/index.php</code><br>
+      Demo: <code>http://localhost/demo/search.php</code> (Araby) &middot; <code>http://localhost/demo/enroll.php</code> (Auvro)<br>
+      DB: <code>http://localhost/phpmyadmin</code> &rarr; database <code>smart_course_planner</code>
+    </div>
+    <div class="kv">
+      <b>Start / reset</b>
+      <code>run.bat</code> starts MySQL + Apache, loads <code>schema.sql</code> and <code>seed.sql</code>, copies <code>app/</code> and <code>demo/</code> to <code>htdocs</code>, opens the browser.
+    </div>
+  </div>
+  <div class="box">
+    <div class="kv"><b>Quick checks (say the rule, then show it)</b></div>
+    <ul>
+      <li>Araby + CSE370 Sec 01 &rarr; <b>BLOCKED</b>: needs CSE221.</li>
+      <li>Rafid + CSE370 Sec 01 &rarr; <b>ALLOWED</b>; timetable shows MON &amp; WED 11:00&ndash;12:20, room 10B-17C.</li>
+      <li>Rafid + another CSE370 section &rarr; <b>BLOCKED</b>: one section per course.</li>
+      <li>Rafid + section at MON 11:00&ndash;12:20 &rarr; <b>BLOCKED</b>: time clash.</li>
+      <li>Rafid + CSE370 again &rarr; <b>BLOCKED</b>: already registered in this section.</li>
+      <li>Drop CSE370 &rarr; block gone, <code>seats_taken</code> goes down by 1.</li>
+    </ul>
+    <p style="margin-top:0.8mm;"><b>Key facts:</b> CSE370 = 14 sections, 3 credits, needs CSE221; Sec 01 section_id 189760.</p>
+  </div>
+</div>
+
+<div class="footer">
+  <div><b>Known limits:</b> OR prerequisites are shown, not enforced &middot; lab schedules not loaded &middot; no CSRF token &middot; no student signup &middot; admin cannot edit a section yet.</div>
+  <div class="r"><b>More:</b> README.md &middot; LAB_PC_GUIDE.md &middot; demo/HANDOUT.md<br>docs/viva_prep.md &middot; database/demo_queries.sql &middot; schema.pdf</div>
+</div>
+
+</body>
+</html>

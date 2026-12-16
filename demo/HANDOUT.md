@@ -337,6 +337,8 @@ WED at 11:00-12:20. Drop it and the block disappears.
   `database/seed.sql` in phpMyAdmin.
 - **If the page says database connection failed:** start MySQL in XAMPP Control Panel, then refresh.
 - **If Apache/MySQL is stopped:** run `run.bat`.
+- **Lab PC (what to copy, how to start):** `LAB_PC_GUIDE.md`.
+- **One-page summary (features + owners):** `Smart Course Planner - Project Overview.pdf`.
 - **Full setup + troubleshooting:** `docs/SETUP.md`.
 - **Detailed viva questions:** `docs/viva_prep.md`. SQL samples: `database/demo_queries.sql`.
 
