@@ -7,6 +7,8 @@ A simple course registration website for BRAC University students, built with **
 MySQL/MariaDB (XAMPP), HTML and CSS**. No framework, no ORM, no Composer. The goal is a working
 database project that we can explain completely in viva.
 
+**Repo:** https://github.com/rafidshahriarauvro/smart-course-planner (private)
+
 **Last updated:** 17 Dec 2026 (after demo build)
 
 ---
