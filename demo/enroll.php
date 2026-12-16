@@ -1,12 +1,15 @@
 <?php
 // Optional feature (Auvro): prerequisite check before adding a section.
 require 'config.php';
+require 'functions.php';
 
 $msg = null;
 $type = 'ok';
+$selected = 0;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $student_id = (int)($_POST['student_id'] ?? 0);
+    $selected = $student_id;
     $section_id = (int)($_POST['section_id'] ?? 0);
 
     try {
@@ -76,6 +79,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $students = $pdo->query("SELECT user_id, name, email FROM users WHERE role = 'student' ORDER BY user_id")->fetchAll();
+if (!$selected && $students) {
+    $selected = (int)$students[0]['user_id'];
+}
+$selected_name = '';
+foreach ($students as $s) {
+    if ((int)$s['user_id'] === $selected) {
+        $selected_name = $s['name'];
+    }
+}
+
+// Registered sections of the selected student, for the timetable.
+$st = $pdo->prepare(
+    'SELECT t.day, t.start_time, t.end_time, c.code, s.section_no, rm.building, rm.room_no
+     FROM registration r
+     JOIN section s ON s.section_id = r.section_id
+     JOIN course c ON c.course_id = s.course_id
+     JOIN section_slot ss ON ss.section_id = r.section_id
+     JOIN time_slot t ON t.slot_id = ss.slot_id
+     LEFT JOIN room rm ON rm.room_id = s.room_id
+     WHERE r.user_id = ?
+     ORDER BY FIELD(t.day, "SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"), t.start_time'
+);
+$st->execute([$selected]);
+$tt_slots = [];
+foreach ($st->fetchAll() as $row) {
+    $tt_slots[] = [
+        'day' => $row['day'],
+        'start_time' => $row['start_time'],
+        'end_time' => $row['end_time'],
+        'code' => $row['code'],
+        'section_no' => $row['section_no'],
+        'room' => $row['building'] ? $row['building'] . '-' . $row['room_no'] : '',
+    ];
+}
 
 // CSE370 sections for the dropdown.
 $sections = $pdo->query(
@@ -125,7 +162,7 @@ The server checks the PREREQUISITE and GRADE tables before it adds the section.<
         <label for="student_id">Student</label>
         <select name="student_id" id="student_id">
           <?php foreach ($students as $s): ?>
-            <option value="<?= e($s['user_id']) ?>"><?= e($s['name']) ?></option>
+            <option value="<?= e($s['user_id']) ?>" <?= (int)$s['user_id'] === $selected ? 'selected' : '' ?>><?= e($s['name']) ?></option>
           <?php endforeach; ?>
         </select>
       </div>
@@ -145,6 +182,7 @@ The server checks the PREREQUISITE and GRADE tables before it adds the section.<
       <li>Choose <strong>Araby</strong>, click Add: blocked (no CSE221).</li>
       <li>Choose <strong>Rafid</strong>, click Add: allowed (has CSE221).</li>
       <li>Click Add again as Rafid: blocked (already registered).</li>
+      <li>Look at the timetable below: CSE370 appears on MON and WED.</li>
     </ol>
   </div>
 
@@ -164,4 +202,8 @@ The server checks the PREREQUISITE and GRADE tables before it adds the section.<
     <p class="muted" style="margin-top:10px">Re-import <code>database/seed.sql</code> to reset the demo data.</p>
   </div>
 </div>
+
+<h2>Weekly timetable &mdash; <?= e($selected_name) ?></h2>
+<p class="muted" style="margin-top:0">Built from the sections selected by this student (REGISTRATION table). Add a section above and it appears here.</p>
+<?= render_timetable($tt_slots) ?>
 <?php include 'footer.php'; ?>

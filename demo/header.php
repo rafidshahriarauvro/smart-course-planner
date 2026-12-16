@@ -18,7 +18,7 @@ $active = $active ?? '';
     </a>
     <nav>
       <a class="<?= $active === 'search' ? 'active' : '' ?>" href="search.php">Feature: Search (Araby)</a>
-      <a class="<?= $active === 'enroll' ? 'active' : '' ?>" href="enroll.php">Feature: Prerequisite (Auvro)</a>
+      <a class="<?= $active === 'enroll' ? 'active' : '' ?>" href="enroll.php">Feature: Prerequisite + Timetable (Auvro)</a>
       <a href="../smart_course_planner/index.php">Main App</a>
     </nav>
   </div>

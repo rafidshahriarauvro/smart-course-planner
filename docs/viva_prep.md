@@ -33,7 +33,7 @@ Done and tested on XAMPP (MariaDB 10.4, PHP 8.2):
 - Database: `database/schema.sql` (10 tables), `database/seed.sql` (real data), `database/import_connect.py`
 - Full app in `app/`:
   - login/logout with `password_hash` + `password_verify`, roles `student` and `admin`
-  - student dashboard: weekly routine, drop button, completed credits with `SUM(credits)`
+  - student dashboard: weekly timetable grid (pre-registration style, from registered sections), drop button, completed credits with `SUM(credits)`
   - course search with text + day filter (`courses.php`), course detail with sections (`course.php`)
   - add section (`register.php`): full checks + transaction + row lock
   - drop section (`drop.php`): transaction + row lock
@@ -254,6 +254,8 @@ All are in `database/demo_queries.sql`.
   (write access).
 - **17 Dec 2026 (final):** demo trimmed to the two optional feature pages only (landing page removed);
   UI restyled to look simple and real; handout updated.
+- **17 Dec 2026 (timetable):** weekly timetable grid added to the main app dashboard and to the demo
+  prerequisite page (shows the selected student's registered sections, pre-registration style).
 
 ## 10. TODO for next update
 

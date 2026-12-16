@@ -6,7 +6,8 @@ Class showcase checklist from the teacher:
 3. Feature 0: Login showcase -> main app (`app/index.php`), handout section 3
 4. Optional: Feature I showcase for each team member:
    - `search.php` - **Araby**: search and filter courses
-   - `enroll.php` - **Auvro**: prerequisite check before adding a section
+   - `enroll.php` - **Auvro**: prerequisite check before adding a section, plus the selected
+     student's weekly timetable (pre-registration style)
 
 Both pages use the same database as the main app (`smart_course_planner`) and the same code style.
 No login is needed on these two pages, so the optional demo is short.

@@ -242,9 +242,12 @@ ORDER BY c.code LIMIT 50;
    - Green: `ALLOWED. CSE370 section 01 added. Prerequisite checked.`
 4. Click **Add Section** again as Rafid.
    - Red: `BLOCKED. Already registered in this section.`
-5. Show phpMyAdmin (optional): `registration` has a new row for Rafid, section 189760, and
+5. Look at the **Weekly timetable** below the form (for the selected student).
+   - After Rafid adds CSE370, a CSE370 block appears on **MON** and **WED** at 11:00-12:20.
+   - Choose **Araby** and click Add (blocked): his timetable stays empty.
+6. Show phpMyAdmin (optional): `registration` has a new row for Rafid, section 189760, and
    `section.seats_taken` for 189760 went up by 1.
-6. Reset after the demo: run `run.bat` again, or import `database/seed.sql` in phpMyAdmin.
+7. Reset after the demo: run `run.bat` again, or import `database/seed.sql` in phpMyAdmin.
 
 ### What to say
 
@@ -259,7 +262,12 @@ ORDER BY c.code LIMIT 50;
 > Adding happens inside a transaction. We lock the section row with `FOR UPDATE`, then check
 > prerequisite, seats and duplicate. Then we insert into `registration`, add 1 to `seats_taken`, and
 > commit. If any check fails, we roll back, so nothing is saved. The lock stops two students from
-> taking the last seat at the same time."
+> taking the last seat at the same time.
+>
+> Below the form is the weekly timetable, like the BRACU pre-registration page. It is built from the
+> registration rows of the selected student. When Rafid adds CSE370, the block appears on Monday and
+> Wednesday at 11:00-12:20. In the main app, My Routine shows the same timetable, and dropping a
+> section removes its block."
 
 ### Prerequisite query
 
@@ -310,10 +318,12 @@ The `demo/` pages are reduced versions of real project features. In the main app
 | Search + filter | Find Courses | `app/courses.php`, `app/course.php` |
 | Prerequisite check | Add button on course page | `app/register.php` |
 | Clash + seats + drop | Find Courses + My Routine | `app/register.php`, `app/drop.php` |
+| Weekly timetable (pre-reg style) | My Routine (student dashboard) | `app/dashboard.php` |
 | Admin CRUD | Manage Courses / Sections | `app/admin_courses.php`, `app/admin_sections.php` |
 
 Try in main app: login as Araby -> CSE370 -> Add any section -> blocked (needs CSE221).
-Login as Rafid -> CSE370 -> Add section 01 -> allowed.
+Login as Rafid -> CSE370 -> Add section 01 -> allowed. Then open **My Routine**: the weekly
+timetable shows CSE370 on MON and WED at 11:00-12:20. Drop it and the block disappears.
 
 ---
 

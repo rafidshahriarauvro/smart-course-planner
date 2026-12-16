@@ -20,7 +20,7 @@ database project that we can explain completely in viva.
 | Database schema (10 tables, InnoDB) | Done |
 | Data import from `connect.json` (cleaning script + seed SQL) | Done |
 | Login / logout with roles (student, admin) | Done |
-| Student dashboard (routine, drop, completed credits) | Done |
+| Student dashboard (weekly timetable grid like pre-registration, drop, completed credits) | Done |
 | Course search with text + day filter | Done |
 | Course detail page with sections and prerequisite status | Done |
 | Add section: prereq check, clash check, seat check, same-course check, transaction + row lock | Done |
@@ -52,7 +52,8 @@ The demo folder for tomorrow (17 Dec 2026) is `demo/`. Read `demo/HANDOUT.md` be
 | 6 | Add and drop registration with safe seat count | Auvro | `app/register.php`, `app/drop.php` |
 
 Also built:
-- Student dashboard with weekly schedule and completed credits (`SUM(credits)` from `grade`).
+- Student dashboard with a weekly timetable grid (pre-registration style, built from registered
+  sections), drop button, and completed credits (`SUM(credits)` from `grade`).
 - `database/demo_queries.sql` for viva.
 
 ---
@@ -66,7 +67,7 @@ smart course planner/
 |   |-- functions.php            helpers (e, login checks, flash, SUM credits)
 |   |-- header.php, footer.php, style.css
 |   |-- index.php, login.php, logout.php
-|   |-- dashboard.php            student routine, drop, completed courses
+|   |-- dashboard.php            student routine: weekly timetable grid, drop, completed courses
 |   |-- courses.php              search + day filter
 |   |-- course.php               course detail, sections, prereq status, Add button
 |   |-- register.php             add section: all checks + transaction
@@ -235,7 +236,7 @@ The teacher's showcase checklist and where each item is shown:
 | Create and populate data tables as per schema | `database/schema.sql` + `database/seed.sql` in phpMyAdmin |
 | DB connection with frontend | `app/config.php`, `app/login.php` |
 | Feature 0: Login showcase | `http://localhost/smart_course_planner/index.php` |
-| Optional: Feature I per member | `demo/search.php` (Araby), `demo/enroll.php` (Auvro) |
+| Optional: Feature I per member | `demo/search.php` (Araby), `demo/enroll.php` (Auvro, with weekly timetable) |
 
 `demo/HANDOUT.md` is the short showcase guide: steps, what to say, expected results, and likely
 questions. The full app login and admin pages are used for the login showcase.
